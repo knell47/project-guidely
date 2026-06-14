@@ -1,0 +1,88 @@
+/* Accessibility Overrides for Senior Citizens */
+/* This file is activated primarily via body class toggles */
+
+/* High Contrast Mode */
+body.high-contrast {
+    --primary: #EAB308;
+    --primary-light: #FEF08A;
+    --primary-dark: #CA8A04;
+    --background: #121212;
+    --surface: #1E1E1E;
+    --text-main: #FFFFFF;
+    --text-muted: #E0E0E0;
+    --border: #333333;
+}
+
+body.high-contrast .navbar {
+    background: rgba(30, 30, 30, 0.95);
+    border-bottom: 1px solid var(--border);
+}
+
+body.high-contrast .glass-card {
+    background: rgba(30, 30, 30, 0.95);
+    border: 1px solid var(--border);
+    box-shadow: none;
+}
+
+body.high-contrast .mockup-body {
+    background: #121212;
+}
+
+body.high-contrast .badge {
+    background: #422006;
+    color: #FDE047;
+}
+
+body.high-contrast .btn-secondary {
+    background: #1E1E1E;
+    color: #FFFFFF;
+}
+
+body.high-contrast .feature-card {
+    background: #1E1E1E;
+}
+
+body.high-contrast .feature-card:hover {
+    background: #2C2C2C;
+}
+
+body.high-contrast .hero-title,
+body.high-contrast .section-title {
+    color: #FFFFFF;
+}
+
+
+/* Large Text Mode */
+body.large-text {
+    --text-base: 1.25rem;
+    --text-lg: 1.375rem;
+    --text-xl: 1.5rem;
+    --text-2xl: 1.75rem;
+    --text-4xl: 2.75rem;
+    --text-5xl: 3.5rem;
+}
+
+body.large-text .btn {
+    padding: 1rem 1.75rem;
+}
+
+body.large-text .btn-large {
+    padding: 1.25rem 2.5rem;
+}
+
+body.large-text .nav-container {
+    padding: 1rem 2rem;
+}
+
+/* Reduced Motion Preference (Respected regardless of toggle) */
+@media (prefers-reduced-motion: reduce) {
+    *, ::before, ::after {
+        animation-delay: -1ms !important;
+        animation-duration: 1ms !important;
+        animation-iteration-count: 1 !important;
+        background-attachment: initial !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0s !important;
+        transition-delay: 0s !important;
+    }
+}

@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Guidely</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--space-8);
+        }
+
+        .welcome-text h1 {
+            font-size: var(--text-3xl);
+            margin-bottom: var(--space-2);
+        }
+        
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: var(--space-3);
+            background-color: var(--color-base);
+            padding: var(--space-2) var(--space-4);
+            border-radius: var(--radius-full);
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--color-border);
+        }
+        
+        .profile-pic {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background-color: var(--color-surface-hover);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--color-text-main);
+            font-weight: 600;
+        }
+
+        .places-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: var(--space-6);
+        }
+
+        .place-card {
+            background-color: var(--color-base);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--color-border);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .place-img-container {
+            height: 180px;
+            background-color: var(--color-surface-hover);
+            border-bottom: 1px solid var(--color-border);
+            position: relative;
+        }
+
+        .status-badge {
+            position: absolute;
+            top: var(--space-4);
+            right: var(--space-4);
+            background-color: var(--color-surface);
+            padding: 0.25rem 0.75rem;
+            border-radius: var(--radius-full);
+            font-size: var(--text-sm);
+            font-weight: 500;
+            color: var(--color-text-main);
+            border: 1px solid var(--color-border);
+        }
+
+        .place-content {
+            padding: var(--space-6);
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .place-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: var(--space-4);
+        }
+
+        .place-title {
+            font-size: var(--text-xl);
+        }
+
+        .place-rating {
+            color: var(--color-text-main);
+            font-weight: 600;
+            font-size: var(--text-sm);
+            background-color: var(--color-surface);
+            padding: 0.25rem 0.5rem;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--color-border);
+        }
+
+        .summary-box {
+            background-color: var(--color-surface);
+            border-left: 3px solid var(--color-primary);
+            padding: var(--space-3) var(--space-4);
+            border-radius: 0 var(--radius-md) var(--radius-md) 0;
+            margin-bottom: var(--space-6);
+            font-size: var(--text-sm);
+            color: var(--color-text-main);
+            flex: 1;
+            line-height: var(--line-height-base);
+        }
+
+        .tags {
+            display: flex;
+            gap: var(--space-2);
+            margin-bottom: var(--space-4);
+            flex-wrap: wrap;
+        }
+
+        .tag {
+            background-color: var(--color-base);
+            color: var(--color-text-muted);
+            padding: 0.25rem 0.75rem;
+            border-radius: var(--radius-full);
+            font-size: var(--text-sm);
+            font-weight: 500;
+            border: 1px solid var(--color-border);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="dashboard-layout">
+        
+        <!-- Mobile Header -->
+        <header class="mobile-header">
+            <a href="../index.html" class="logo">Guidely.</a>
+            <button class="mobile-menu-toggle" aria-label="Open navigation menu">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+            </button>
+        </header>
+
+        <!-- Sidebar Navigation -->
+        <aside class="dashboard-sidebar">
+            <a href="../index.html" class="logo">Guidely.</a>
+            
+            <nav class="dashboard-nav">
+                <a href="dashboard.html" class="menu-item active">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+                    Dashboard
+                </a>
+                <a href="discover.html" class="menu-item">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                    AI Discover
+                </a>
+                <a href="govt-schemes.html" class="menu-item">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"></path><path d="M18 14h-8"></path><path d="M15 18h-5"></path><path d="M10 6h8v4h-8V6Z"></path></svg>
+                    Pilgrim Schemes
+                </a>
+                <a href="tutorial.html" class="menu-item">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"></rect><line x1="7" y1="2" x2="7" y2="22"></line><line x1="17" y1="2" x2="17" y2="22"></line><line x1="2" y1="12" x2="22" y2="12"></line><line x1="2" y1="7" x2="7" y2="7"></line><line x1="2" y1="17" x2="7" y2="17"></line><line x1="17" y1="17" x2="22" y2="17"></line><line x1="17" y1="7" x2="22" y2="7"></line></svg>
+                    Video Tutorials
+                </a>
+            </nav>
+            
+            <div style="margin-top: auto;">
+                <button id="themeToggle" class="menu-item" style="width: 100%; border: none; background: transparent; cursor: pointer;" aria-label="Toggle Dark Mode">
+                    <!-- SVG injected via JS -->
+                </button>
+                <div style="padding-top: var(--space-4); border-top: 1px solid var(--color-border);">
+                    <a href="../index.html" class="menu-item">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+                        Sign Out
+                    </a>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="dashboard-main">
+            <div class="header-top">
+                <div class="welcome-text">
+                    <h1>Welcome, Traveler</h1>
+                    <p style="color: var(--color-text-muted);">Here are the top places recommended for you based on verified data.</p>
+                </div>
+                <div class="user-profile">
+                    <div class="profile-pic">T</div>
+                    <span style="font-weight: 500; font-size: var(--text-sm);">The Traveler</span>
+                </div>
+            </div>
+
+            <!-- Places Grid -->
+            <div class="places-grid">
+                
+                <!-- Card 1 -->
+                <div class="place-card">
+                    <div class="place-img-container">
+                        <div class="status-badge">Recommended</div>
+                    </div>
+                    <div class="place-content">
+                        <div class="place-header">
+                            <h3 class="place-title">Jagannath Temple, Puri</h3>
+                            <div class="place-rating">4.9</div>
+                        </div>
+                        <div class="tags">
+                            <span class="tag">Wheelchair Accessible</span>
+                            <span class="tag">Low Crowd (Early)</span>
+                        </div>
+                        <div class="summary-box">
+                            <strong style="color: var(--color-text-main);">Summary of 4,021 Reviews:</strong> Ideal for senior citizens. Special queue systems are in place for the elderly. Battery-operated vehicles (BOVs) are available from the parking lot.
+                        </div>
+                        <a href="place-details.html" class="btn btn-secondary" style="width: 100%; text-align: center;">View Details</a>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="place-card">
+                    <div class="place-img-container">
+                        <div class="status-badge">Nature Friendly</div>
+                    </div>
+                    <div class="place-content">
+                        <div class="place-header">
+                            <h3 class="place-title">Chilika Lake</h3>
+                            <div class="place-rating">4.8</div>
+                        </div>
+                        <div class="tags">
+                            <span class="tag">Very Relaxing</span>
+                            <span class="tag">Nature</span>
+                        </div>
+                        <div class="summary-box">
+                            <strong style="color: var(--color-text-main);">Summary of 2,109 Reviews:</strong> Boat rides offer minimum physical strain. Cool morning breezes are very comfortable. Local guides assist with safe boarding.
+                        </div>
+                        <a href="place-details.html" class="btn btn-secondary" style="width: 100%; text-align: center;">View Details</a>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="place-card">
+                    <div class="place-img-container">
+                        <div class="status-badge">Historical</div>
+                    </div>
+                    <div class="place-content">
+                        <div class="place-header">
+                            <h3 class="place-title">Konark Sun Temple</h3>
+                            <div class="place-rating">4.7</div>
+                        </div>
+                        <div class="tags">
+                            <span class="tag">Govt Scheme Apply</span>
+                            <span class="tag">Cultural</span>
+                        </div>
+                        <div class="summary-box">
+                            <strong style="color: var(--color-text-main);">Summary of 5,500 Reviews:</strong> Architectural marvel with very flat, well-maintained stone pathways. Very wheelchair friendly. Covered resting areas are available.
+                        </div>
+                        <a href="place-details.html" class="btn btn-secondary" style="width: 100%; text-align: center;">View Details</a>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Floating AI Widget Placeholder -->
+    <div id="ai-assistant-widget" class="ai-widget-container"></div>
+
+    <script src="../js/app.js"></script>
+    <script src="../js/ai-assistant.js"></script>
+</body>
+</html>

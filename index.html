@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guidely - Accessible Travel Planning</title>
+    <meta name="description" content="Guidely provides accessible travel planning, curated itineraries, and certified local guides for seniors, students, and accessible-needs travelers.">
+    
+    <!-- Meta Tags -->
+    <meta property="og:title" content="Guidely - Accessible Travel Planning">
+    <meta property="og:description" content="Curated itineraries and certified local guides for those who require specific care.">
+    <meta property="og:type" content="website">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/accessibility.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">Guidely.</a>
+            <div class="nav-links">
+                <a href="#features">Features</a>
+                <a href="#features">How It Works</a>
+                <a href="pages/tutorial.html">Resources</a>
+                <a href="pages/govt-schemes.html">Government Schemes</a>
+            </div>
+            <div class="nav-actions" style="display: flex; gap: var(--space-4); align-items: center;">
+                <button id="themeToggle" style="background: transparent; border: none; cursor: pointer; color: var(--color-text-main); display: flex; align-items: center; justify-content: center;" aria-label="Toggle Theme">
+                    <!-- SVG injected via JS -->
+                </button>
+                <a href="pages/login.html" class="btn btn-primary">Sign In</a>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <section class="section hero">
+            <div class="container">
+                <div class="hero-content">
+                    <h1 class="hero-title">Travel planning for those who require specific care.</h1>
+                    <p class="hero-subtitle">Guidely structures travel for seniors, students, and individuals needing accessibility accommodations. We provide verified itineraries, filtered reviews, and certified local guides.</p>
+                    
+                    <div class="hero-actions">
+                        <a href="pages/profile-setup.html" class="btn btn-primary">Start Planning</a>
+                        <a href="#features" class="btn btn-secondary">Explore Features</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="features" class="section features-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Engineered for reliability.</h2>
+                    <p class="section-subtitle">We remove the uncertainty of travel planning by structuring data and providing verifiable accessibility metrics.</p>
+                </div>
+                
+                <div class="grid-3">
+                    
+                    <div class="card">
+                        <div class="card-icon">
+                            <!-- Lucide Icon: Filter -->
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+                        </div>
+                        <h3 class="card-title">Structured Filtering</h3>
+                        <p class="card-body">Input strict budget requirements, mobility constraints, and scheduling limits. Our system returns only destinations that meet your precise criteria.</p>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-icon">
+                            <!-- Lucide Icon: File Text -->
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><line x1="10" y1="9" x2="8" y2="9"/></svg>
+                        </div>
+                        <h3 class="card-title">Verified Reviews</h3>
+                        <p class="card-body">We aggregate and extract practical data from thousands of reviews, prioritizing information on accessibility, medical proximity, and crowd density.</p>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-icon">
+                            <!-- Lucide Icon: Users -->
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                        </div>
+                        <h3 class="card-title">Certified Guides</h3>
+                        <p class="card-body">Connect directly with vetted local professionals who are trained to handle accessibility needs and provide structured, predictable itineraries.</p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-content">
+            <span class="footer-text">&copy; 2026 Guidely Inc. All rights reserved.</span>
+            <div class="nav-links">
+                <a href="pages/about.html">About Us</a>
+                <a href="pages/legal.html">Privacy Policy</a>
+                <a href="pages/legal.html">Terms of Service</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/app.js"></script>
+</body>
+</html>

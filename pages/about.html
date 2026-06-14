@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Guidely Certification</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .about-header {
+            background-color: var(--color-surface);
+            padding: var(--space-16) 0 var(--space-8) 0;
+            border-bottom: 1px solid var(--color-border);
+            text-align: center;
+        }
+        .about-content {
+            max-width: 800px;
+            margin: var(--space-12) auto;
+            color: var(--color-text-main);
+            line-height: var(--line-height-relaxed);
+            padding: 0 var(--space-4);
+        }
+        .about-content h2 {
+            font-size: var(--text-2xl);
+            margin-top: var(--space-8);
+            margin-bottom: var(--space-4);
+        }
+        .about-content p {
+            margin-bottom: var(--space-4);
+            color: var(--color-text-muted);
+        }
+        .certification-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--space-6);
+            margin-top: var(--space-8);
+            margin-bottom: var(--space-8);
+        }
+        .cert-card {
+            background-color: var(--color-surface);
+            border: 1px solid var(--color-border);
+            padding: var(--space-6);
+            border-radius: var(--radius-lg);
+            text-align: center;
+        }
+        .cert-icon {
+            width: 48px;
+            height: 48px;
+            color: var(--color-primary);
+            margin-bottom: var(--space-4);
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar" style="border-bottom: 1px solid var(--color-border); background-color: var(--color-base);">
+        <div class="container nav-container">
+            <a href="../index.html" class="logo" style="color: var(--color-text-main);">Guidely.</a>
+            <div class="nav-links">
+                <a href="../index.html#features">Features</a>
+                <a href="../index.html#features">How It Works</a>
+                <a href="tutorial.html">Resources</a>
+                <a href="govt-schemes.html">Government Schemes</a>
+            </div>
+            <div class="nav-actions" style="display: flex; gap: var(--space-4); align-items: center;">
+                <button id="themeToggle" style="background: transparent; border: none; cursor: pointer; color: var(--color-text-main); display: flex; align-items: center; justify-content: center;" aria-label="Toggle Theme">
+                    <!-- SVG injected via JS -->
+                </button>
+                <a href="login.html" class="btn btn-primary">Sign In</a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="about-header">
+        <div class="container">
+            <h1 style="font-size: var(--text-4xl); margin-bottom: var(--space-2); color: var(--color-text-main);">About Guidely</h1>
+            <p style="color: var(--color-text-muted); font-size: var(--text-lg); max-width: 600px; margin: 0 auto;">Pioneering accessible, verified, and safe travel experiences for seniors, students, and everyone in between.</p>
+        </div>
+    </header>
+
+    <main class="about-content">
+        <h2>Our Mission</h2>
+        <p>At Guidely, we believe travel should not be stressful, unpredictable, or physically exhausting. We started with a simple observation: most travel platforms focus on "discovery" but fail to provide structured, verifiable data on accessibility, medical proximity, or the physical demands of an itinerary. We aggregate structured data and pair it with highly trained human guides to eliminate travel anxiety.</p>
+        
+        <h2>How We Certify Our Guides</h2>
+        <p>We do not operate an open marketplace. Every guide on Guidely is rigorously vetted, interviewed, and trained. They are more than just storytellers; they are your on-the-ground support system.</p>
+
+        <div class="certification-grid">
+            <div class="cert-card">
+                <svg class="cert-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                <h3 style="margin-bottom: var(--space-2); font-size: var(--text-lg);">Background Checked</h3>
+                <p style="color: var(--color-text-muted); font-size: var(--text-sm);">100% of our guides pass strict police and identity verification processes.</p>
+            </div>
+            <div class="cert-card">
+                <svg class="cert-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg>
+                <h3 style="margin-bottom: var(--space-2); font-size: var(--text-lg);">Medical First-Aid</h3>
+                <p style="color: var(--color-text-muted); font-size: var(--text-sm);">Guides are trained in basic senior-care CPR and carry standardized medical kits.</p>
+            </div>
+            <div class="cert-card">
+                <svg class="cert-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                <h3 style="margin-bottom: var(--space-2); font-size: var(--text-lg);">Accessibility Trained</h3>
+                <p style="color: var(--color-text-muted); font-size: var(--text-sm);">Experts in pacing tours for mobility-impaired guests and arranging wheelchair access.</p>
+            </div>
+        </div>
+
+        <h2>Contact Our Team</h2>
+        <p>Guidely Headquarters<br>Technology Park, Bhubaneswar, Odisha 751024</p>
+        <p><strong>Email:</strong> support@guidely.com<br><strong>Phone:</strong> +91 1800-123-4567 (Mon-Fri, 9AM-6PM IST)</p>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-content">
+            <span class="footer-text">&copy; 2026 Guidely Inc. All rights reserved.</span>
+            <div class="nav-links">
+                <a href="legal.html">Privacy Policy</a>
+                <a href="legal.html">Terms of Service</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/app.js"></script>
+</body>
+</html>

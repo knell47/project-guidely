@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guidely - Secure Checkout</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/accessibility.css">
+    <style>
+        .checkout-page {
+            min-height: 100vh;
+            background: #F9FAFB;
+            padding: 4rem 2rem;
+        }
+
+        .checkout-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 3rem;
+        }
+
+        .panel {
+            background: white;
+            border-radius: var(--radius-xl);
+            padding: 3rem;
+            box-shadow: 0 20px 25px -5px rgba(0,0,0,0.05);
+            border: 1px solid var(--border);
+        }
+
+        .panel h2 {
+            font-family: var(--font-serif);
+            font-size: var(--text-2xl);
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text-main);
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid var(--border);
+            border-radius: var(--radius-md);
+            font-size: var(--text-base);
+            font-family: inherit;
+        }
+        .form-input:focus { outline: none; border-color: var(--primary); }
+
+        .payment-methods {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .pay-method {
+            flex: 1;
+            padding: 1rem;
+            border: 2px solid var(--border);
+            border-radius: var(--radius-md);
+            text-align: center;
+            font-weight: 600;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .pay-method.active {
+            border-color: #4F46E5;
+            background: #EEF2FF;
+            color: #4F46E5;
+        }
+
+        .summary-card {
+            background: #111827;
+            color: white;
+        }
+
+        .summary-card h2 { border-bottom-color: #374151; }
+
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            color: #D1D5DB;
+        }
+
+        .summary-total {
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid #374151;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: white;
+        }
+        
+        /* High Contrast */
+        .high-contrast .checkout-page { background: #121212; }
+        .high-contrast .panel { background: #1E1E1E; border-color: #333; }
+        .high-contrast .form-input { background: #121212; color: white; border-color: #444; }
+        .high-contrast .summary-card { background: #000; border-color: #333; }
+
+        @media (max-width: 900px) {
+            .checkout-container { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body class="checkout-page">
+
+    <div class="checkout-container">
+        <!-- Form Side -->
+        <div class="panel">
+            <h2>Payment Details</h2>
+            
+            <div class="payment-methods">
+                <div class="pay-method active">Credit / Debit Card</div>
+                <div class="pay-method">UPI / Net Banking</div>
+            </div>
+
+            <div class="form-group">
+                <label>Cardholder Name</label>
+                <input type="text" class="form-input" placeholder="Name on card">
+            </div>
+
+            <div class="form-group">
+                <label>Card Number</label>
+                <input type="text" class="form-input" placeholder="0000 0000 0000 0000">
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                <div class="form-group">
+                    <label>Expiry Date</label>
+                    <input type="text" class="form-input" placeholder="MM/YY">
+                </div>
+                <div class="form-group">
+                    <label>CVV</label>
+                    <input type="password" class="form-input" placeholder="•••">
+                </div>
+            </div>
+            
+            <p style="margin-top: 1.5rem; font-size: 0.85rem; color: var(--text-muted); text-align: center;">
+                🔒 Processing is completely secure. Your money is placed in escrow until the tour is completed safely.
+            </p>
+        </div>
+
+        <!-- Summary Side -->
+        <div class="panel summary-card">
+            <h2>Trip to Puri, Odisha</h2>
+            
+            <div class="summary-item">
+                <span>Certified Guide Fee (Ramesh)</span>
+                <span>₹ 2,000</span>
+            </div>
+            <div class="summary-item">
+                <span>Accessibility Transport (BOV & SUV)</span>
+                <span>₹ 4,500</span>
+            </div>
+            <div class="summary-item">
+                <span>Taxes & Service Fees</span>
+                <span>₹ 850</span>
+            </div>
+            
+            <div style="background: rgba(255,255,255,0.1); padding: 1rem; border-radius: 0.5rem; margin-top: 1.5rem;">
+                <strong style="color: #6EE7B7; display: block; margin-bottom: 0.25rem;">✨ Govt Scheme Applied</strong>
+                <span style="font-size: 0.85rem;">Senior Access Pass verified. Transport subsidized.</span>
+            </div>
+
+            <div class="summary-total">
+                <span>Total</span>
+                <span>₹ 7,350</span>
+            </div>
+
+            <button type="button" class="btn btn-primary" style="width: 100%; margin-top: 2rem; padding: 1.25rem; font-size: 1.25rem; justify-content: center;" onclick="confirmBooking()">
+                Confirm & Pay
+            </button>
+        </div>
+    </div>
+
+    <script src="../js/app.js"></script>
+    <script src="../js/ai-assistant.js"></script>
+    <script>
+        function confirmBooking() {
+            const btn = document.querySelector('.summary-card button');
+            btn.innerText = "Processing Securely...";
+            btn.style.opacity = 0.8;
+
+            setTimeout(() => {
+                btn.style.background = '#059669';
+                btn.innerText = "Booking Confirmed! ✅";
+                // In a real app, redirect to a success page or dashboard
+                setTimeout(() => window.location.href = 'dashboard.html', 1500);
+            }, 1000);
+        }
+    </script>
+</body>
+</html>

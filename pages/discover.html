@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Discover Places - Guidely</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .search-header {
+            background-color: var(--color-base);
+            padding: var(--space-6);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm);
+            margin-bottom: var(--space-8);
+            border: 1px solid var(--color-border);
+        }
+
+        .search-title {
+            font-size: var(--text-2xl);
+            margin-bottom: var(--space-4);
+            display: flex;
+            align-items: center;
+            gap: var(--space-2);
+        }
+
+        .search-bar {
+            display: flex;
+            gap: var(--space-4);
+            margin-bottom: var(--space-6);
+        }
+
+        .search-input {
+            flex: 1;
+            padding: var(--space-3) var(--space-4);
+            font-size: var(--text-base);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-full);
+            background-color: var(--color-surface);
+            color: var(--color-text-main);
+            transition: border-color var(--transition-fast);
+        }
+        
+        .search-input:focus {
+            outline: none;
+            border-color: var(--color-primary);
+        }
+
+        .filters-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--space-3);
+            align-items: center;
+        }
+
+        .filter-group {
+            display: flex;
+            align-items: center;
+            gap: var(--space-2);
+            background-color: var(--color-surface);
+            padding: var(--space-2) var(--space-4);
+            border-radius: var(--radius-full);
+            font-size: var(--text-sm);
+            color: var(--color-text-main);
+            border: 1px solid var(--color-border);
+            transition: border-color var(--transition-fast);
+        }
+
+        .filter-group:hover {
+            border-color: var(--color-primary);
+        }
+
+        .filter-group select {
+            background: transparent;
+            border: none;
+            outline: none;
+            font-weight: 500;
+            color: var(--color-text-main);
+            cursor: pointer;
+        }
+
+        .results-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--space-6);
+        }
+
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: var(--space-6);
+        }
+
+        .result-card {
+            background-color: var(--color-base);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--color-border);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card-img {
+            height: 180px;
+            background-color: var(--color-surface-hover);
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .card-body {
+            padding: var(--space-6);
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--space-2);
+            margin-bottom: var(--space-4);
+        }
+
+        .tag-pill {
+            background-color: var(--color-surface);
+            color: var(--color-text-main);
+            padding: 0.25rem 0.75rem;
+            border-radius: var(--radius-full);
+            border: 1px solid var(--color-border);
+            font-size: var(--text-sm);
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="dashboard-layout">
+        
+        <!-- Mobile Header -->
+        <header class="mobile-header">
+            <a href="../index.html" class="logo">Guidely.</a>
+            <button class="mobile-menu-toggle" aria-label="Open navigation menu">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+            </button>
+        </header>
+
+        <!-- Sidebar Navigation -->
+        <aside class="dashboard-sidebar">
+            <a href="../index.html" class="logo">Guidely.</a>
+            
+            <nav class="dashboard-nav">
+                <a href="dashboard.html" class="menu-item">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+                    Dashboard
+                </a>
+                <a href="discover.html" class="menu-item active">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                    AI Discover
+                </a>
+                <a href="govt-schemes.html" class="menu-item">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"></path><path d="M18 14h-8"></path><path d="M15 18h-5"></path><path d="M10 6h8v4h-8V6Z"></path></svg>
+                    Pilgrim Schemes
+                </a>
+                <a href="tutorial.html" class="menu-item">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"></rect><line x1="7" y1="2" x2="7" y2="22"></line><line x1="17" y1="2" x2="17" y2="22"></line><line x1="2" y1="12" x2="22" y2="12"></line><line x1="2" y1="7" x2="7" y2="7"></line><line x1="2" y1="17" x2="7" y2="17"></line><line x1="17" y1="17" x2="22" y2="17"></line><line x1="17" y1="7" x2="22" y2="7"></line></svg>
+                    Video Tutorials
+                </a>
+            </nav>
+            
+            <div style="margin-top: auto;">
+                <button id="themeToggle" class="menu-item" style="width: 100%; border: none; background: transparent; cursor: pointer;" aria-label="Toggle Dark Mode">
+                    <!-- SVG injected via JS -->
+                </button>
+            </div>
+        </aside>
+
+        <main class="dashboard-main">
+            <!-- Search & Filters -->
+            <div class="search-header">
+                <h2 class="search-title">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                    Discover Your Perfect Trip
+                </h2>
+                <div class="search-bar">
+                    <input type="text" class="search-input" id="aiSearchInput" placeholder="E.g. A quiet temple in Odisha, good for wheelchairs, under ₹15,000...">
+                    <button class="btn btn-primary" onclick="triggerSearch()" style="border-radius: var(--radius-full); padding: var(--space-2) var(--space-6);">Search</button>
+                </div>
+                
+                <div class="filters-container">
+                    <span style="font-weight: 500; color: var(--color-text-muted); margin-right: var(--space-2);">Filters:</span>
+                    
+                    <div class="filter-group">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                        <select>
+                            <option>Budget: Any</option>
+                            <option>Under ₹5k</option>
+                            <option>Under ₹10k</option>
+                            <option>₹10k - ₹25k</option>
+                            <option>Premium</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-group">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                        <select>
+                            <option>Time: Anytime</option>
+                            <option>Winter (Nov-Feb)</option>
+                            <option>Summer (Mar-Jun)</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-group">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+                        <select>
+                            <option>Accessibility</option>
+                            <option>Senior Friendly</option>
+                            <option>Wheelchair Access</option>
+                            <option>Minimal Walking</option>
+                            <option>Youth Friendly</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Results -->
+            <div class="results-header">
+                <h3 id="resultsCount" style="font-size: var(--text-lg);">Recommended Matches (12)</h3>
+                <div class="filter-group">
+                    <select>
+                        <option>Sort by: Best Match</option>
+                        <option>Highest Rated</option>
+                        <option>Distance</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="results-grid" id="resultsGrid">
+                
+                <div class="result-card">
+                    <div class="card-img"></div>
+                    <div class="card-body">
+                        <div class="card-tags">
+                            <span class="tag-pill">98% Match</span>
+                            <span class="tag-pill">Wheelchair friendly</span>
+                            <span class="tag-pill">Religious</span>
+                        </div>
+                        <h3 style="font-size: var(--text-xl); margin-bottom: var(--space-2);">Lingaraj Temple, Bhubaneswar</h3>
+                        <p style="color: var(--color-text-muted); font-size: var(--text-sm); margin-bottom: var(--space-6); flex: 1; line-height: var(--line-height-base);">
+                            <strong style="color: var(--color-text-main);">Guidely Summary:</strong> Excellent 11th-century architecture. Special battery-operated carts available for seniors during major festivals. Best visited in the cool early mornings.
+                        </p>
+                        <a href="place-details.html" class="btn btn-secondary" style="width: 100%;">View Details</a>
+                    </div>
+                </div>
+
+                <div class="result-card">
+                    <div class="card-img"></div>
+                    <div class="card-body">
+                        <div class="card-tags">
+                            <span class="tag-pill">92% Match</span>
+                            <span class="tag-pill">Peaceful</span>
+                            <span class="tag-pill">Historical</span>
+                        </div>
+                        <h3 style="font-size: var(--text-xl); margin-bottom: var(--space-2);">Dhauli Shanti Stupa</h3>
+                        <p style="color: var(--color-text-muted); font-size: var(--text-sm); margin-bottom: var(--space-6); flex: 1; line-height: var(--line-height-base);">
+                            <strong style="color: var(--color-text-main);">Guidely Summary:</strong> Beautifully situated Buddhist monument. The pathways leading to the stupa are extremely flat and well-maintained. Benches available around the complex.
+                        </p>
+                        <a href="place-details.html" class="btn btn-secondary" style="width: 100%;">View Details</a>
+                    </div>
+                </div>
+
+                <div class="result-card">
+                    <div class="card-img"></div>
+                    <div class="card-body">
+                        <div class="card-tags">
+                            <span class="tag-pill">88% Match</span>
+                            <span class="tag-pill">Adventure</span>
+                            <span class="tag-pill">Student Budget</span>
+                        </div>
+                        <h3 style="font-size: var(--text-xl); margin-bottom: var(--space-2);">Simlipal National Park</h3>
+                        <p style="color: var(--color-text-muted); font-size: var(--text-sm); margin-bottom: var(--space-6); flex: 1; line-height: var(--line-height-base);">
+                            <strong style="color: var(--color-text-main);">Guidely Summary:</strong> Thrilling jungle safari and majestic waterfalls. Perfect for trekking and youth camping on a budget. Local guides provide safe adventure gear.
+                        </p>
+                        <a href="place-details.html" class="btn btn-secondary" style="width: 100%;">View Details</a>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Floating AI Widget Placeholder -->
+    <div id="ai-assistant-widget" class="ai-widget-container"></div>
+
+    <script src="../js/app.js"></script>
+    <script src="../js/ai-assistant.js"></script>
+    <script>
+        function triggerSearch() {
+            const btn = document.querySelector('.search-bar .btn-primary');
+            const grid = document.getElementById('resultsGrid');
+            const origText = btn.innerText;
+            
+            btn.innerText = "Searching...";
+            btn.style.opacity = '0.7';
+            grid.style.opacity = '0.3';
+            
+            setTimeout(() => {
+                btn.innerText = origText;
+                btn.style.opacity = '1';
+                grid.style.opacity = '1';
+            }, 800);
+        }
+    </script>
+</body>
+</html>
